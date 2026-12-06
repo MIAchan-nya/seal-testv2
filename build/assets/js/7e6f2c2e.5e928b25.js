@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkseal_testv2=self.webpackChunkseal_testv2||[]).push([["2802"],{1507(e){e.exports=JSON.parse('{"metadata":{"permalink":"/seal-testv2/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":4,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);

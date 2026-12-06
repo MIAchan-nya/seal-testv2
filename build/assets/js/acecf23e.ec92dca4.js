@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkseal_testv2=self.webpackChunkseal_testv2||[]).push([["3220"],{1912(s){s.exports=JSON.parse('{"blogBasePath":"/seal-testv2/blog","blogTitle":"Blog","authorsListPath":"/seal-testv2/blog/authors"}')}}]);

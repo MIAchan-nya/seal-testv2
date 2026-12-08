@@ -116,7 +116,7 @@ const config = {
             items: [
               {
                 label: '点击跳转',
-                to: '/docs/intro',
+                to: '/docs/入站须知',
               },
             ],
           },

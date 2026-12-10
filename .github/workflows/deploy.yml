@@ -1,38 +1,55 @@
 name: Deploy to GitHub Pages
+
 on:
   push:
-    branches: [ main ] # 如果你的主分支叫 master，请改成 master
-  workflow_dispatch: # 允许在 Actions 页面手动触发
+    branches: [ main ] # 如果你的分支叫 master，请改成 master
+  workflow_dispatch: # 允许手动触发
 
+# 权限设置必须要有，不然推不上去
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# 防止同时触发多次部署
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: 'npm'
+
       - name: Install dependencies
         run: npm ci
+
       - name: Build static files
         run: npm run build
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './build' # 指向你实际包含 index.html 的构建产物目录
+          path: './build' # Docusaurus 默认的构建输出目录
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build # 关键：必须等 build 任务完全成功，才开始 deploy
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
